@@ -11,6 +11,6 @@ AsyncSession = async_sessionmaker(
     expire_on_commit=False
 )
 
-async def session():
+async def get_session():
     async with AsyncSession() as session:
         yield session
