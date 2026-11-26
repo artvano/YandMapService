@@ -28,3 +28,4 @@ class Country(Base):
     country: Mapped[str]
     iso2: Mapped[str] = mapped_column(unique=True)
 
+    
