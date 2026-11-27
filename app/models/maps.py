@@ -21,6 +21,7 @@ class City(Base):
     lng: Mapped[float]
     population: Mapped[int]
 
+
 class Country(Base):
     __tablename__ = "countries"
 
