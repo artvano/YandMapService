@@ -3,7 +3,9 @@ from sqlalchemy import select
 from app.models.maps import City, Country
 from httpx import AsyncClient
 from app.core.config import settings
-from fastapi import Response
+from fastapi import Response, HTTPException
+
+
 
 async def get_map_by_id(
         city_name: str,
@@ -23,6 +25,12 @@ async def get_map_by_id(
 
     city = query.scalar_one_or_none()
 
+    if not city:
+        raise HTTPException(
+            status_code=404,
+            detail="City not found"
+        )
+    
     params = {
         "ll": f"{city.lng},{city.lat}",
         "z": 13,
@@ -37,9 +45,7 @@ async def get_map_by_id(
             "https://static-maps.yandex.ru/v1",
             params=params
         )
-        print("Yandex status:", response.status_code)
-        print("Yandex content-type:", response.headers.get("content-type"))
-        print("Yandex body:", response.text[:1000] if response.is_error else "image received")
+        
         response.raise_for_status()
 
     return Response(

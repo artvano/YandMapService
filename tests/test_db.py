@@ -4,7 +4,7 @@ import pytest
 from contextlib import aclosing
 
 
-@pytest.mark.asyncio
+@pytest.mark.asyncio(loop_scope="session")
 async def test_session_generate():
     async with aclosing(get_session()) as generator:
         db_session = await anext(generator)
