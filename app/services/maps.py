@@ -4,7 +4,7 @@ from app.models.maps import City, Country
 from httpx import AsyncClient
 from app.core.config import settings
 from fastapi import Response, HTTPException
-
+from sqlalchemy import func 
 
 
 async def get_map_by_id(
@@ -13,13 +13,14 @@ async def get_map_by_id(
         width: int,
         height: int,
         session: AsyncSession,
+        http_client: AsyncClient
 ) -> Response:
 
     query = await session.execute(
         select(City)
         .join(Country, City.country_id == Country.id)
         .where(
-            City.city == city_name,
+            func.lower(City.city) == city_name.strip().lower(),
             Country.iso2 == country_iso2.upper())
     )
 
@@ -40,13 +41,12 @@ async def get_map_by_id(
         "apikey": settings.yandex_api_key,
     }
 
-    async with AsyncClient(timeout=10.0) as client:
-        response = await client.get(
-            "https://static-maps.yandex.ru/v1",
-            params=params
-        )
+    response = await http_client.get(
+        "https://static-maps.yandex.ru/v1",
+        params=params
+    )
         
-        response.raise_for_status()
+    response.raise_for_status()
 
     return Response(
         content=response.content,

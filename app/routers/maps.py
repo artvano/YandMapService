@@ -1,7 +1,8 @@
 from fastapi import(
     APIRouter,
     Depends,
-    Response
+    Response, Request,
+    Query
 )
 from sqlalchemy.ext.asyncio import (
     AsyncSession
@@ -16,9 +17,10 @@ router = APIRouter(prefix="/maps")
 async def get_result(
     city_name: str,
     country_iso2: str,
-    width: int = 450,
-    height: int = 450,
-    session: AsyncSession = Depends(get_session)
+    request: Request,
+    width: int = Query(default=450, ge=100, le=650),
+    height: int = Query(default=450, ge=100, le=450),
+    session: AsyncSession = Depends(get_session),
 ) -> Response:
     
     return await get_map_by_id(
@@ -26,5 +28,6 @@ async def get_result(
         country_iso2=country_iso2, 
         width=width, 
         height=height, 
-        session=session
+        session=session,
+        http_client=request.app.state.http_client
     )

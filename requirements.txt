@@ -10,3 +10,4 @@ python_dotenv
 #Testing
 pytest
 pytest-asyncio
+asgi-lifespan
