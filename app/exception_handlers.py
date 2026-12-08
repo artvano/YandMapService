@@ -19,6 +19,7 @@ async def http_exc_handler(
         }
     )
 
+
 async def inside_exc_handler(
     request: Request,
     exc: HTTPStatusError
@@ -36,7 +37,7 @@ async def inside_exc_handler(
         }
     )
 
-async def insinde_timeout_exc_handler(
+async def inside_timeout_exc_handler(
     request: Request,
     exc: TimeoutException
 ):
@@ -68,6 +69,8 @@ async def connection_exc_handler(
             "message": "map provider returned connect error"
         }
     )
+
+
 def register_exception_handlers(app: FastAPI):
     app.add_exception_handler(
         HTTPException,
@@ -79,10 +82,9 @@ def register_exception_handlers(app: FastAPI):
     )
     app.add_exception_handler(
         TimeoutException,
-        insinde_timeout_exc_handler
+        inside_timeout_exc_handler
     )
     app.add_exception_handler(
         ConnectError,
         connection_exc_handler
     )
-

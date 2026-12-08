@@ -5,7 +5,7 @@ from httpx import AsyncClient
 from app.core.config import settings
 from fastapi import Response, HTTPException
 from sqlalchemy import func 
-
+from app.cache.lfu_cache import LFUCache
 
 async def get_map_by_id(
         city_name: str,
@@ -13,8 +13,22 @@ async def get_map_by_id(
         width: int,
         height: int,
         session: AsyncSession,
-        http_client: AsyncClient
+        http_client: AsyncClient,
+        cache: LFUCache
 ) -> Response:
+    
+    content = cache.get(
+        iso2=country_iso2,
+        city=city_name,
+        width=width,
+        height=height
+    )
+
+    if content is not None:
+        return Response(
+            content=content,
+            media_type="image/png"
+        )
 
     query = await session.execute(
         select(City)
@@ -47,6 +61,14 @@ async def get_map_by_id(
     )
         
     response.raise_for_status()
+
+    cache.put(
+        iso2=country_iso2,
+        city=city_name,
+        width=width,
+        height=height,
+        content=response.content
+    )
 
     return Response(
         content=response.content,

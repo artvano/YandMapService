@@ -4,6 +4,7 @@ from fastapi import (
 )
 from app.routers.maps import router as main_router
 from app.exception_handlers import register_exception_handlers
+from app.cache.lfu_cache import LFUCache
 from contextlib import asynccontextmanager
 from httpx import AsyncClient
 import logging
@@ -11,6 +12,7 @@ import logging
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    app.state.cache = LFUCache(capacity=20)
     async with AsyncClient(timeout=10.0) as client:
         app.state.http_client = client 
         yield

@@ -29,5 +29,6 @@ async def get_result(
         width=width, 
         height=height, 
         session=session,
-        http_client=request.app.state.http_client
+        http_client=request.app.state.http_client,
+        cache=request.app.state.cache
     )
