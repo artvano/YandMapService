@@ -35,4 +35,5 @@ async def main():
     await import_countries()
 
 
-run(main())
+if __name__ == "__main__":
+    run(main())

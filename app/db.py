@@ -6,11 +6,11 @@ from app.core.config import settings
 
 async_engine = create_async_engine(settings.database_url)
 
-AsyncSession = async_sessionmaker(
+async_session_maker = async_sessionmaker(
     async_engine,
     expire_on_commit=False
 )
 
 async def get_session():
-    async with AsyncSession() as session:
+    async with async_session_maker() as session:
         yield session

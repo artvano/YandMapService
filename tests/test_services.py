@@ -48,6 +48,7 @@ async def test_app_lfu_cache(async_client, clean_cache, monkeypatch):
     monkeypatch.setattr(app.state.http_client, "get", fake_get)
     for i in range(10):
         response: httpx.Response = await async_client.get("/maps/ru/moscow")
+        assert response.status_code == 200
 
     assert count_of_calls == 1
 

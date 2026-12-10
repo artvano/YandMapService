@@ -20,7 +20,7 @@ async def async_client(app_with_lifespan):
         yield client
 
 @pytest_asyncio.fixture(loop_scope="session")
-async def clean_cache():
+async def clean_cache(app_with_lifespan):
     cache = app.state.cache
     cache.clear()
     yield

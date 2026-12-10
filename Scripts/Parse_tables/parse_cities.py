@@ -50,4 +50,5 @@ async def import_cities():
 async def main():
     await import_cities()
 
-run(main())
+if __name__ == "__main__":
+    run(main())
