@@ -5,6 +5,7 @@ from httpx import AsyncClient
 from app.core.config import settings
 from fastapi import Response, HTTPException
 from sqlalchemy import func 
+import logging
 from app.cache.lfu_cache import LFUCache
 
 async def get_map_by_id(
@@ -59,6 +60,7 @@ async def get_map_by_id(
         "https://static-maps.yandex.ru/v1",
         params=params
     )
+    logging.info(f"Yandex Static API request status code: {response.status_code}")
         
     response.raise_for_status()
 

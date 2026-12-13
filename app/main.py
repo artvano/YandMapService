@@ -26,11 +26,11 @@ app = FastAPI(lifespan=lifespan)
 register_exception_handlers(app=app)
 app.include_router(main_router)
 logging.basicConfig(level=logging.INFO)
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 @app.middleware("http")
 async def base_log_middleware(request: Request, next_call):
-    logging.info(f"Baze request: {request.method} {request.url}")
     response: Response = await next_call(request)
-    logging.info(f"Baze request status code: {response.status_code}")
+    logging.info(f'"{request.method} {request.url.path}" {response.status_code}')
 
     return response
